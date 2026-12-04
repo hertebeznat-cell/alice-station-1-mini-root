@@ -72,6 +72,8 @@ class Workflow:
     def __init__(self, log=print, progress=lambda n, total: None):
         self.log, self.progress = log, progress
         self.transport = None
+        self.transport_type = None  # optional CLI-specific USB backend
+        self.usb_wait_seconds = 120
         self.cancel = threading.Event()
         self.phase = lambda phase: None
         self._heartbeat_lock = threading.Lock()
@@ -80,7 +82,8 @@ class Workflow:
         self.close()
         self.cancel.clear()
         self.phase("waiting")
-        self.transport = Transport.wait(self.cancel, self.log)
+        transport_type = self.transport_type or Transport
+        self.transport = transport_type.wait(self.cancel, self.log, seconds=self.usb_wait_seconds)
         self.phase("captured")
 
     def close(self):
