@@ -9,7 +9,7 @@ Only the YNDX-0004 model is supported. Use on your own device at your own risk. 
 ## Choose your approach
 
 - **AI agent:** give [AGENTS.md](AGENTS.md) to an agent that can run terminal commands on your computer. The agent guides the process, but you still connect the cable and approve relevant system prompts.
-- **Do it yourself:** follow the steps below. No programming knowledge is required. The [Russian README](README.md) contains an extended walkthrough and troubleshooting table.
+- **Do it yourself:** follow the steps below. The [Russian README](README.md) contains a more detailed walkthrough and troubleshooting table.
 
 > The changes are in [the upstream CLI/WinUSB pull request](https://github.com/hertebeznat-cell/alice-station-1-mini-root/pull/21). The fork's Windows build is prepared but not publicly released yet. The official upstream release does not contain this CLI. Use a published fork archive when available, or see [source build instructions](docs/BUILD.md).
 
@@ -17,7 +17,7 @@ Only the YNDX-0004 model is supported. Use on your own device at your own risk. 
 
 1. Check the label on the bottom of the speaker: **YNDX-0004**. You need Windows x64, Internet access, a data-capable USB cable and permission to set up WSL/drivers. Close other flashing tools.
 2. When available, download the fork's Windows x64 ZIP from Releases → Assets (not the generated Source code ZIP). Extract it. Open the folder containing `StationMiniRootCLI.exe` and `AGENTS.md`.
-3. In File Explorer, click the address bar, type `powershell` and press Enter. A terminal opens in the correct folder. Run `./StationMiniRootCLI.exe --version` (or use the PowerShell commands below).
+3. Open PowerShell in the extracted folder and check the version: `.\StationMiniRootCLI.exe --version`. Run the following commands in the same folder.
 4. Before connecting the speaker to USB, run dependency setup. Type `YES` when prompted. Approve expected Windows driver/WSL setup prompts. If a restart is requested, complete it and repeat setup. No firmware is written at this stage.
 
 ```powershell
