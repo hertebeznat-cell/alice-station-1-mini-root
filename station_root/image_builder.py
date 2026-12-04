@@ -26,8 +26,12 @@ ADB_PUBLIC_KEY_BYTES = 524
 
 
 def sha256(path):
+    # Ubuntu 22.04 ships Python 3.10, before hashlib.file_digest was added.
+    digest = hashlib.sha256()
     with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def regular_file(path):

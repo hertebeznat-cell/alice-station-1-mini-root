@@ -41,6 +41,10 @@ It holds your private ADB key, the original system backup and `session.json`. **
 
 Restore backup writes the original system back (with a read-back check) and returns the factory update behavior. Homebrew lives in `/data`; restoring system does not remove it.
 
+## CLI / terminal automation
+
+Use `python station_mini_root_cli.py doctor --json` or the separate built `StationMiniRootCLI.exe`. On Windows, the CLI defaults to direct native WinUSB for bootloader capture, avoiding global libusb enumeration and USB forwarding into WSL. WSL is still needed for building the image. Commands: `doctor`, `capture`, `dependencies install`, `backup`, `root install`, `root verify`, `root restore`, `homebrew update`. Modifying commands require an interactive `YES` or explicit `--yes`. See [CLI guide](docs/CLI.md).
+
 ## Update Homebrew without flashing
 
 Connect the already rooted speaker over ADB to the same computer and choose "Update Homebrew only (ADB root)". The original workspace with the ADB key is required. After that Homebrew updates itself from its own panel.
