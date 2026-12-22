@@ -127,7 +127,7 @@ def extract_tools(archive_path, destination):
 
 
 def download_adb(log=print, progress=lambda n, total: None):
-    host = "windows" if sys.platform == "win32" else "linux"
+    host = {"win32": "windows", "darwin": "macosx"}.get(sys.platform, "linux")
     if host == "linux" and __import__("platform").machine().lower() not in ("x86_64", "amd64"):
         raise RuntimeError("Install adb from your distribution on non-x86 Linux")
     request = urllib.request.Request(SDK_METADATA, headers={"User-Agent": "StationMiniRoot/0.3"})
@@ -171,6 +171,8 @@ def download_adb(log=print, progress=lambda n, total: None):
 
 
 def driver_registered():
+    if sys.platform == "darwin":
+        return True  # libusb uses IOKit directly
     if sys.platform != "win32":
         return Path("/etc/udev/rules.d/70-station-mini-root.rules").is_file()
     try:
@@ -252,6 +254,10 @@ class Dependencies:
             recorded = {}
         if sys.platform == "win32":
             builder = bool(result.get("distro")) and builder_ready(result["distro"])
+        elif sys.platform == "darwin":
+            from . import macos
+
+            builder = macos.builder_ready()
         else:
             candidates = (MANAGED_PYTHON, str(Path.home() / ".local/share/station-mini-root/venv/bin/python"))
             result["builder_python"] = next((path for path in candidates if Path(path).is_file()), "")
@@ -298,6 +304,8 @@ class Dependencies:
             if not driver_registered():
                 install_driver(self.resources, "boot", self.workflow.log)
             install_driver(self.resources, "adb", self.workflow.log)
+        elif sys.platform == "darwin":
+            self.workflow.ensure_environment(config)
         else:
             if not self.inspect(config)["builder"] or not driver_registered():
                 script = str(self.resources / "scripts/setup-native-linux.sh")

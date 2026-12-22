@@ -1,0 +1,6 @@
+FROM debian:bookworm-slim
+COPY setup-wsl-builder.sh /tmp/setup-builder.sh
+RUN bash /tmp/setup-builder.sh && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1
+ENTRYPOINT ["fakeroot", "--", "/opt/station-mini-root/venv/bin/python", "-m", "station_root.image_builder"]

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import nullcontext
 import json
 import os
 import queue
@@ -140,6 +141,13 @@ class Workflow:
                 if not builder_ready(distro, strict=True, log=self.log):
                     raise RuntimeError("Run dependency setup first; the selected WSL builder is missing.")
             config["distro"] = distro
+        elif sys.platform == "darwin":
+            from . import macos
+
+            if setup_if_missing:
+                macos.setup_builder(resource_root(), self._build_process)
+            elif not macos.builder_ready():
+                raise RuntimeError("Запустите Docker и повторите настройку зависимостей.")
         return config
 
     @staticmethod
@@ -333,11 +341,17 @@ class Workflow:
                 raise ValueError("Existing image has different build settings")
             self.log("Образ уже подготовлен и проверен: " + str(output))
             return output
-        cmd = self._builder_command(config, source, public, output)
-        if not block_updates:
-            cmd.append("--allow-ota")
-        self.log("Подготовка образа в Linux / WSL. Личный ключ остаётся в рабочей папке.")
-        self._build_process(cmd)
+        if sys.platform == "darwin":
+            from . import macos
+
+            command = macos.build_command(resource_root(), source, public, output)
+        else:
+            command = nullcontext(self._builder_command(config, source, public, output))
+        with command as cmd:
+            if not block_updates:
+                cmd.append("--allow-ota")
+            self.log("Подготовка образа в Linux. Личный ключ остаётся в рабочей папке.")
+            self._build_process(cmd)
         validate_image(output, public)
         self.log("Образ готов: " + str(output))
         return output
