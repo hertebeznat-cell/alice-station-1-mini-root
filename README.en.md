@@ -1,6 +1,6 @@
 # Station Mini Root
 
-[Русский](README.md) · [Download](https://github.com/hertebeznat-cell/alice-station-1-mini-root/releases/latest) · [How the method works](docs/METHOD.md) · [Supported firmware](docs/FIRMWARE.md)
+[Русский](README.md) · [Download](https://github.com/hertebeznat-cell/alice-station-1-mini-root/releases/latest) · [How the method works](docs/METHOD.md) · [Supported firmware](docs/FIRMWARE.md) · [Network ADB for YaJarvis (RU)](docs/NETWORK_ADB.md)
 
 Gets **ADB root on Yandex Station Mini, 1st generation** (YNDX-0004, Amlogic A113X) and installs [Alice Homebrew](https://github.com/hertebeznat-cell/alice-homebrew), a web panel with plugins. Windows x64 and Linux x86_64, English and Russian UI.
 

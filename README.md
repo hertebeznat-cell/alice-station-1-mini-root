@@ -1,6 +1,6 @@
 # Station Mini Root
 
-[English](README.en.md) · [Скачать](https://github.com/hertebeznat-cell/alice-station-1-mini-root/releases/latest) · [Как работает метод](docs/METHOD.md) · [Поддерживаемые прошивки](docs/FIRMWARE.md)
+[English](README.en.md) · [Скачать](https://github.com/hertebeznat-cell/alice-station-1-mini-root/releases/latest) · [Как работает метод](docs/METHOD.md) · [Поддерживаемые прошивки](docs/FIRMWARE.md) · [Сетевой ADB для YaJarvis](docs/NETWORK_ADB.md)
 
 Программа получает **ADB root на Яндекс Станции Мини 1-го поколения** (YNDX-0004, Amlogic A113X) и ставит на неё [Alice Homebrew](https://github.com/hertebeznat-cell/alice-homebrew) — веб-панель с плагинами. Windows x64 и Linux x86_64, интерфейс на русском и английском.
 
